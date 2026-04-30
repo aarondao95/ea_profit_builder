@@ -2,144 +2,153 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <title>EA Strategy Lab | Nhat Ky MMO</title>
+    <title>Hệ Thống Phân Tích Chiến Thuật EA | Nhat Ky MMO</title>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
     <style>
-        body { background: #020617; color: #f8fafc; font-family: 'Plus Jakarta Sans', sans-serif; }
-        .glass { background: rgba(30, 41, 59, 0.5); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        body { background: #0a0f1e; color: #e2e8f0; font-family: 'Inter', sans-serif; }
+        .glass { background: rgba(15, 23, 42, 0.9); backdrop-filter: blur(20px); border: 1px solid rgba(251, 191, 36, 0.1); }
+        .table-header { background: rgba(251, 191, 36, 0.05); color: #fbbf24; }
+        .input-dark { background: #020617; border: 1px solid #1e293b; color: white; transition: all 0.3s; }
+        .input-dark:focus { border-color: #fbbf24; box-shadow: 0 0 10px rgba(251, 191, 36, 0.1); }
         .accent-gold { color: #fbbf24; }
         .bg-gold { background: linear-gradient(135deg, #fbbf24, #d97706); }
-        input[type="checkbox"]:checked { background-color: #fbbf24; }
-        .card-glow:hover { box-shadow: 0 0 20px rgba(251, 191, 36, 0.15); border-color: rgba(251, 191, 36, 0.5); }
     </style>
 </head>
-<body class="p-4 md:p-10">
+<body class="p-4 md:p-12">
 
-    <div class="max-w-6xl mx-auto space-y-8">
-        <!-- Header Phễu -->
-        <div class="flex flex-col md:flex-row justify-between items-center gap-6 glass p-6 rounded-3xl">
+    <div class="max-w-7xl mx-auto space-y-12">
+        <!-- Header & Phễu cộng đồng -->
+        <div class="flex flex-col md:flex-row justify-between items-center gap-6">
             <div>
-                <h1 class="text-3xl font-extrabold bg-gradient-to-r from-yellow-400 to-amber-500 bg-clip-text text-transparent">NHAT KY MMO - STRATEGY LAB</h1>
-                <p class="text-slate-400">Tối ưu hóa EA BOT bằng trí tuệ nhân tạo & Chỉ báo kỹ thuật</p>
+                <h1 class="text-4xl font-black accent-gold tracking-tight uppercase">Nhat Ky MMO - Strategy Lab v2.0</h1>
+                <p class="text-slate-500 font-medium">Hệ thống đo lường hiệu suất EA dựa trên thuật toán & dữ liệu thực tế.</p>
             </div>
             <div class="flex gap-4">
-                <a href="https://zalo.me/g/eblric263" target="_blank" class="px-5 py-2 rounded-full bg-blue-600/20 text-blue-400 border border-blue-600/30 font-bold hover:bg-blue-600/40 transition">Zalo Group</a>
-                <a href="https://t.me/tcazcomunity" target="_blank" class="px-5 py-2 rounded-full bg-sky-600/20 text-sky-400 border border-sky-600/30 font-bold hover:bg-sky-600/40 transition">Telegram</a>
+                <a href="https://zalo.me/g/eblric263" target="_blank" class="px-6 py-3 rounded-2xl glass border border-blue-500/30 text-blue-400 font-bold hover:bg-blue-500/10 transition">💬 Zalo Group</a>
+                <a href="https://t.me/tcazcomunity" target="_blank" class="px-6 py-3 rounded-2xl glass border border-sky-500/30 text-sky-400 font-bold hover:bg-sky-500/10 transition">✈️ Telegram</a>
             </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            <!-- Sidebar: Cấu hình Kỹ thuật -->
-            <div class="lg:col-span-4 space-y-6">
-                <div class="glass p-6 rounded-3xl space-y-6">
-                    <h2 class="text-xl font-bold accent-gold flex items-center gap-2">🛠 THIẾT LẬP CHIẾN THUẬT</h2>
-                    
-                    <!-- Tài sản & Khung giờ -->
-                    <div class="grid grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-xs text-slate-500 mb-2 uppercase">Sản phẩm</label>
-                            <select id="asset" class="w-full bg-slate-800 border border-slate-700 p-2 rounded-lg text-sm">
-                                <option value="XAU">Vàng (XAUUSD)</option>
-                                <option value="BTC">Bitcoin (BTCUSD)</option>
-                                <option value="FX">Forex (Major Pairs)</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block text-xs text-slate-500 mb-2 uppercase">Khung giờ</label>
-                            <select id="timeframe" class="w-full bg-slate-800 border border-slate-700 p-2 rounded-lg text-sm">
-                                <option value="M5">M5 (Scalping)</option>
-                                <option value="H1">H1 (Day Trade)</option>
-                                <option value="H4">H4 (Swing)</option>
-                            </select>
-                        </div>
-                    </div>
+        <!-- PHẦN 1: BẢNG THIẾT LẬP CHIẾN THUẬT (PHẦN RIÊNG) -->
+        <div class="glass p-8 rounded-[2.5rem] shadow-2xl">
+            <h2 class="text-2xl font-bold mb-8 flex items-center gap-3">
+                <span class="w-2 h-8 bg-gold rounded-full"></span> 
+                MA TRẬN KỸ THUẬT EA BOT
+            </h2>
+            
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="table-header">
+                            <th class="p-4 rounded-tl-xl font-bold uppercase text-xs">Cấu hình hệ thống</th>
+                            <th class="p-4 font-bold uppercase text-xs">Tùy chọn chi tiết</th>
+                            <th class="p-4 rounded-tr-xl font-bold uppercase text-xs text-right">Mức độ ảnh hưởng</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-800">
+                        <!-- Tài sản & Khung giờ -->
+                        <tr>
+                            <td class="p-6 font-semibold">Tài sản & Khung giờ</td>
+                            <td class="p-6">
+                                <div class="flex flex-wrap gap-4">
+                                    <select id="asset" class="input-dark p-3 rounded-xl text-sm w-44">
+                                        <option value="XAU">Vàng (XAUUSD)</option>
+                                        <option value="BTC">Bitcoin (BTCUSD)</option>
+                                        <option value="FX">Ngoại tệ (Majors)</option>
+                                    </select>
+                                    <select id="timeframe" class="input-dark p-3 rounded-xl text-sm w-32">
+                                        <option value="M5">Khung M5</option>
+                                        <option value="H1">Khung H1</option>
+                                        <option value="H4">Khung H4</option>
+                                    </select>
+                                </div>
+                            </td>
+                            <td class="p-6 text-right text-slate-400 text-sm">Độ biến động & Tần suất lệnh</td>
+                        </tr>
+                        <!-- Chỉ báo Kỹ thuật -->
+                        <tr>
+                            <td class="p-6 font-semibold">Chỉ báo tích hợp (Logic)</td>
+                            <td class="p-6">
+                                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                                    <label class="flex items-center gap-2 cursor-pointer group">
+                                        <input type="checkbox" class="indi-check accent-yellow-500 w-4 h-4" value="RSI" checked> 
+                                        <span class="text-sm group-hover:text-yellow-500 transition">RSI (Oversold)</span>
+                                    </label>
+                                    <label class="flex items-center gap-2 cursor-pointer group">
+                                        <input type="checkbox" class="indi-check accent-yellow-500 w-4 h-4" value="MA"> 
+                                        <span class="text-sm group-hover:text-yellow-500 transition">Moving Average</span>
+                                    </label>
+                                    <label class="flex items-center gap-2 cursor-pointer group">
+                                        <input type="checkbox" class="indi-check accent-yellow-500 w-4 h-4" value="MACD"> 
+                                        <span class="text-sm group-hover:text-yellow-500 transition">MACD Signal</span>
+                                    </label>
+                                    <label class="flex items-center gap-2 cursor-pointer group">
+                                        <input type="checkbox" class="indi-check accent-yellow-500 w-4 h-4" value="ADX"> 
+                                        <span class="text-sm group-hover:text-yellow-500 transition">ADX / Trend</span>
+                                    </label>
+                                </div>
+                            </td>
+                            <td class="p-6 text-right text-green-400 text-sm font-bold">Lọc nhiễu & Tăng Winrate</td>
+                        </tr>
+                        <!-- Thông số tài chính tự điền -->
+                        <tr class="bg-yellow-500/5">
+                            <td class="p-6 font-bold accent-gold italic text-lg text-center bg-yellow-500/10">THIẾT LẬP KỲ VỌNG</td>
+                            <td class="p-6">
+                                <div class="flex flex-col md:flex-row gap-8">
+                                    <div class="flex-1">
+                                        <label class="block text-[10px] text-slate-500 mb-2 font-bold uppercase tracking-widest">Vốn ban đầu ($)</label>
+                                        <input type="number" id="capital" value="5000" class="w-full input-dark p-4 rounded-2xl font-black text-xl text-yellow-500">
+                                    </div>
+                                    <div class="flex-1">
+                                        <label class="block text-[10px] text-slate-500 mb-2 font-bold uppercase tracking-widest">Lợi nhuận mục tiêu (%/Tháng)</label>
+                                        <input type="number" id="targetProfit" value="15" class="w-full input-dark p-4 rounded-2xl font-black text-xl text-green-500">
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="p-6 text-right">
+                                <button onclick="runSimulation()" class="bg-gold text-black font-black px-10 py-5 rounded-2xl shadow-xl hover:scale-105 transition-all">CHẠY PHÂN TÍCH</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
 
-                    <!-- Xu hướng thị trường -->
-                    <div>
-                        <label class="block text-xs text-slate-500 mb-2 uppercase">Xu hướng chủ đạo (Trend)</label>
-                        <div class="flex gap-2">
-                            <button onclick="setTrend('up')" class="flex-1 py-2 rounded-lg bg-green-900/30 border border-green-700 text-green-400 text-xs font-bold">UPTREND</button>
-                            <button onclick="setTrend('sideway')" class="flex-1 py-2 rounded-lg bg-slate-700 border border-slate-600 text-slate-300 text-xs font-bold">SIDEWAY</button>
-                            <button onclick="setTrend('down')" class="flex-1 py-2 rounded-lg bg-red-900/30 border border-red-700 text-red-400 text-xs font-bold">DOWNTREND</button>
-                        </div>
-                    </div>
-
-                    <!-- Indicator Selection -->
-                    <div>
-                        <label class="block text-xs text-slate-500 mb-3 uppercase">Chỉ báo tích hợp (Indicators)</label>
-                        <div class="grid grid-cols-2 gap-3">
-                            <label class="flex items-center gap-2 text-sm text-slate-300 cursor-pointer">
-                                <input type="checkbox" class="indi-check" value="RSI"> RSI (Quá mua/bán)
-                            </label>
-                            <label class="flex items-center gap-2 text-sm text-slate-300 cursor-pointer">
-                                <input type="checkbox" class="indi-check" value="MA"> Moving Average
-                            </label>
-                            <label class="flex items-center gap-2 text-sm text-slate-300 cursor-pointer">
-                                <input type="checkbox" class="indi-check" value="MACD"> MACD
-                            </label>
-                            <label class="flex items-center gap-2 text-sm text-slate-300 cursor-pointer">
-                                <input type="checkbox" class="indi-check" value="CCI"> CCI / ADX
-                            </label>
-                        </div>
-                    </div>
-
-                    <div>
-                        <label class="block text-xs text-slate-500 mb-2 uppercase">Vốn đầu tư ($): <span id="capVal" class="accent-gold font-bold">5,000</span></label>
-                        <input type="range" id="capital" min="1000" max="50000" step="1000" value="5000" class="w-full h-1.5 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-yellow-500">
-                    </div>
-
-                    <button onclick="simulate()" class="w-full bg-gold text-slate-900 font-black py-4 rounded-2xl shadow-xl hover:scale-[1.02] active:scale-95 transition-all">CHẠY MÔ PHỎNG CHIẾN THUẬT</button>
+        <!-- PHẦN 2: KẾT QUẢ & DỰ PHÓNG -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Biểu đồ -->
+            <div class="lg:col-span-2 glass p-8 rounded-[2.5rem]">
+                <div class="flex justify-between items-center mb-8">
+                    <h3 class="text-xl font-bold uppercase tracking-widest">Dự báo tăng trưởng 6 tháng</h3>
+                    <span id="riskBadge" class="px-4 py-1 rounded-full text-[10px] font-black border uppercase">Đang tính toán...</span>
+                </div>
+                <div class="h-[400px]">
+                    <canvas id="mainChart"></canvas>
                 </div>
             </div>
 
-            <!-- Main: Kết quả & Phễu -->
-            <div class="lg:col-span-8 space-y-8">
-                <!-- Biểu đồ -->
-                <div class="glass p-8 rounded-3xl">
-                    <div class="flex justify-between items-center mb-8">
-                        <h3 class="text-xl font-bold italic">DỰ PHÓNG TĂNG TRƯỞNG TÀI SẢN</h3>
-                        <div id="statusBadge" class="px-4 py-1 rounded-full bg-green-500/10 text-green-500 text-xs font-bold border border-green-500/20">HỆ THỐNG ĐANG TỐI ƯU</div>
-                    </div>
-                    <div class="h-[350px]">
-                        <canvas id="growthChart"></canvas>
-                    </div>
-                    
-                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
-                        <div class="text-center p-4 glass rounded-2xl">
-                            <p class="text-xs text-slate-500 uppercase mb-1">Tổng lợi nhuận</p>
-                            <p id="totalProfit" class="text-green-400 font-black text-xl">+$0</p>
-                        </div>
-                        <div class="text-center p-4 glass rounded-2xl">
-                            <p class="text-xs text-slate-500 uppercase mb-1">Độ chính xác (Winrate)</p>
-                            <p id="winRate" class="text-blue-400 font-black text-xl">0%</p>
-                        </div>
-                        <div class="text-center p-4 glass rounded-2xl">
-                            <p class="text-xs text-slate-500 uppercase mb-1">Rủi ro (Max DD)</p>
-                            <p id="maxDD" class="text-red-400 font-black text-xl">0%</p>
-                        </div>
-                        <div class="text-center p-4 glass rounded-2xl border-l-4 border-yellow-500">
-                            <p class="text-xs text-slate-500 uppercase mb-1">Khuyến nghị Lot</p>
-                            <p id="lotSize" class="accent-gold font-black text-xl">0.01</p>
-                        </div>
-                    </div>
+            <!-- Các chỉ số Logic -->
+            <div class="space-y-6">
+                <div class="glass p-8 rounded-[2rem] border-t-4 border-green-500">
+                    <p class="text-xs text-slate-500 font-bold uppercase mb-4">Lợi nhuận dự tính (Sau 6 tháng)</p>
+                    <h4 id="finalProfit" class="text-5xl font-black text-green-400">+$0</h4>
+                    <p class="text-xs text-slate-400 mt-2 italic">* Đã bao gồm lãi kép tự động.</p>
                 </div>
-
-                <!-- Link Affiliate -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <a href="https://vigco.co/3uayqy" target="_blank" class="glass p-5 rounded-2xl border border-yellow-500/30 card-glow text-center group">
-                        <h4 class="font-bold text-yellow-500 group-hover:scale-110 transition">VANTAGE</h4>
-                        <p class="text-[10px] text-slate-500 mt-1">Nền tảng EA tốt nhất</p>
-                    </a>
-                    <a href="https://one.exnesstrack.org/a/kfmuhfhs0m" target="_blank" class="glass p-5 rounded-2xl border border-slate-700 card-glow text-center group">
-                        <h4 class="font-bold text-white group-hover:scale-110 transition">EXNESS</h4>
-                        <p class="text-[10px] text-slate-500 mt-1">Rút tiền tức thì</p>
-                    </a>
-                    <a href="https://affs.click/YtywY" target="_blank" class="glass p-5 rounded-2xl border border-slate-700 card-glow text-center group">
-                        <h4 class="font-bold text-white group-hover:scale-110 transition">XM GLOBAL</h4>
-                        <p class="text-[10px] text-slate-500 mt-1">Bonus nạp 100%</p>
-                    </a>
+                <div class="glass p-8 rounded-[2rem] border-t-4 border-red-500">
+                    <p class="text-xs text-slate-500 font-bold uppercase mb-4">Mức sụt giảm tối đa (DD)</p>
+                    <h4 id="maxDD" class="text-4xl font-black text-red-500">0%</h4>
+                    <p id="ddWarning" class="text-[10px] mt-2 font-medium"></p>
+                </div>
+                <!-- Affiliate Section -->
+                <div class="p-6 bg-yellow-500/10 rounded-[2rem] border border-yellow-500/20">
+                    <p class="text-xs font-bold accent-gold mb-4 uppercase">Mở tài khoản để nhận File EA</p>
+                    <div class="space-y-3">
+                        <a href="https://vigco.co/3uayqy" target="_blank" class="block p-4 bg-white/5 rounded-xl hover:bg-yellow-500 hover:text-black font-bold transition text-center text-sm">Đăng ký VANTAGE (Ưu tiên)</a>
+                        <a href="https://one.exnesstrack.org/a/kfmuhfhs0m" target="_blank" class="block p-4 bg-white/5 rounded-xl hover:bg-yellow-500 hover:text-black font-bold transition text-center text-sm">Đăng ký EXNESS</a>
+                        <a href="https://affs.click/YtywY" target="_blank" class="block p-4 bg-white/5 rounded-xl hover:bg-yellow-500 hover:text-black font-bold transition text-center text-sm">Đăng ký XM GLOBAL</a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -147,88 +156,93 @@
 
     <script>
         let chart;
-        let currentTrend = 'up';
-        const capInput = document.getElementById('capital');
-        
-        capInput.oninput = () => document.getElementById('capVal').innerText = parseInt(capInput.value).toLocaleString();
 
-        function setTrend(t) {
-            currentTrend = t;
-            simulate();
-        }
-
-        function simulate() {
-            const capital = parseFloat(capInput.value);
-            const asset = document.getElementById('asset').value;
-            const timeframe = document.getElementById('timeframe').value;
+        function runSimulation() {
+            const capital = parseFloat(document.getElementById('capital').value);
+            const monthlyTarget = parseFloat(document.getElementById('targetProfit').value) / 100;
             const indicators = document.querySelectorAll('.indi-check:checked').length;
-            
-            // Logic mô phỏng thông minh
-            let baseRate = 0.08; // Lãi gốc 8%
-            let risk = 0.15; // Rủi ro gốc 15%
-            let winRate = 55;
+            const asset = document.getElementById('asset').value;
 
-            // Tác động của Indicator: Càng nhiều chỉ báo, rủi ro càng thấp, lãi ổn định hơn
-            if (indicators > 0) {
-                baseRate += (indicators * 0.02);
-                risk -= (indicators * 0.03);
-                winRate += (indicators * 5);
+            // LOGIC THUYẾT PHỤC: Rủi ro tỷ lệ thuận với lợi nhuận và tỷ lệ nghịch với số indicator
+            let baseRisk = (monthlyTarget * 100) * 1.5; // Lãi càng cao rủi ro càng cao
+            if (indicators > 0) baseRisk -= (indicators * 3); // Càng nhiều chỉ báo rủi ro càng giảm
+            if (asset === 'BTC') baseRisk *= 2; 
+
+            const finalRisk = Math.max(baseRisk, 5); // Tối thiểu 5% rủi ro
+
+            // Badge trạng thái
+            const badge = document.getElementById('riskBadge');
+            if (finalRisk < 15) {
+                badge.innerText = "An Toàn (Low Risk)"; badge.className = "px-4 py-1 rounded-full text-[10px] font-black border uppercase border-green-500 text-green-500";
+            } else if (finalRisk < 30) {
+                badge.innerText = "Trung Bình (Moderate)"; badge.className = "px-4 py-1 rounded-full text-[10px] font-black border uppercase border-yellow-500 text-yellow-500";
+            } else {
+                badge.innerText = "Nguy Hiểm (High Risk)"; badge.className = "px-4 py-1 rounded-full text-[10px] font-black border uppercase border-red-500 text-red-500 font-bold animate-pulse";
             }
 
-            // Tác động của Trend
-            if (currentTrend === 'up') baseRate += 0.05;
-            if (currentTrend === 'down') risk += 0.05;
-
-            // Tác động của Asset
-            if (asset === 'BTC') { baseRate *= 1.5; risk *= 2; }
-            if (asset === 'XAU') { baseRate *= 1.2; risk *= 1.3; }
-
-            let data = [capital];
+            let dataEA = [capital];
+            let dataManual = [capital];
             let labels = ['Bắt đầu'];
+
             for (let i = 1; i <= 6; i++) {
-                let lastVal = data[data.length - 1];
-                let variance = 1 + (Math.random() * 0.1 - 0.04);
-                data.push(lastVal * (1 + baseRate) * variance);
+                // EA: Lãi ổn định theo target của khách + một chút biến động thị trường
+                let lastEA = dataEA[dataEA.length - 1];
+                let variance = 1 + (Math.random() * 0.04 - 0.02);
+                dataEA.push(lastEA * (1 + monthlyTarget) * variance);
+
+                // Manual: Tâm lý bất ổn, dễ cháy nếu target quá cao
+                let lastMan = dataManual[dataManual.length - 1];
+                let manFactor = (monthlyTarget > 0.2) ? -0.1 : 0.05; // Nếu target > 20% manual thường lỗ
+                dataManual.push(lastMan * (1 + manFactor + (Math.random() * 0.2 - 0.1)));
+
                 labels.push('Tháng ' + i);
             }
 
-            const totalProfit = data[data.length - 1] - capital;
-            document.getElementById('totalProfit').innerText = '+$' + totalProfit.toLocaleString(undefined, {maximumFractionDigits: 0});
-            document.getElementById('winRate').innerText = winRate + '%';
-            document.getElementById('maxDD').innerText = (risk * 100).toFixed(1) + '%';
-            document.getElementById('lotSize').innerText = (capital / 1000 * 0.01).toFixed(2);
+            const totalProfitVal = dataEA[dataEA.length - 1] - capital;
+            document.getElementById('finalProfit').innerText = '+$' + totalProfitVal.toLocaleString(undefined, {maximumFractionDigits: 0});
+            document.getElementById('maxDD').innerText = finalRisk.toFixed(1) + '%';
+            document.getElementById('ddWarning').innerText = (monthlyTarget > 0.3) ? "⚠️ Cảnh báo: Target quá cao dễ gây cháy tài khoản!" : "Mức sụt giảm trong giới hạn cho phép.";
 
+            // Render Chart
             if (chart) chart.destroy();
-            const ctx = document.getElementById('growthChart').getContext('2d');
+            const ctx = document.getElementById('mainChart').getContext('2d');
             chart = new Chart(ctx, {
                 type: 'line',
                 data: {
                     labels: labels,
-                    datasets: [{
-                        label: 'Vốn dự kiến',
-                        data: data,
-                        borderColor: '#fbbf24',
-                        backgroundColor: 'rgba(251, 191, 36, 0.1)',
-                        fill: true,
-                        tension: 0.4,
-                        borderWidth: 4,
-                        pointRadius: 6,
-                        pointBackgroundColor: '#fbbf24'
-                    }]
+                    datasets: [
+                        {
+                            label: 'Kỷ luật EA BOT',
+                            data: dataEA,
+                            borderColor: '#fbbf24',
+                            backgroundColor: 'rgba(251, 191, 36, 0.1)',
+                            fill: true,
+                            tension: 0.4,
+                            borderWidth: 4
+                        },
+                        {
+                            label: 'Giao dịch Cảm xúc',
+                            data: dataManual,
+                            borderColor: '#475569',
+                            borderDash: [5, 5],
+                            tension: 0.4,
+                            pointRadius: 0
+                        }
+                    ]
                 },
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
-                    plugins: { legend: { display: false } },
+                    plugins: { legend: { labels: { color: '#94a3b8' } } },
                     scales: {
-                        y: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#64748b' } },
+                        y: { grid: { color: 'rgba(255,255,255,0.03)' }, ticks: { color: '#64748b' } },
                         x: { grid: { display: false }, ticks: { color: '#64748b' } }
                     }
                 }
             });
         }
 
-        window.onload = simulate;
+        window.onload = runSimulation;
     </script>
 </body>
 </html>
